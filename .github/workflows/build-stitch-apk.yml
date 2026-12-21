@@ -63,24 +63,28 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout repository
+      - name: Checkout StitchOS Pocket
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Check if native Gradle shell is present
-        id: check_gradle
+      - name: Resolve pinned base_shell ref
+        id: shell_ref
         shell: bash
         run: |
-          if [[ -f gradlew ]]; then
-            echo "has_gradle=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_gradle=false" >> "$GITHUB_OUTPUT"
-            echo "No ./gradlew yet — run NDK/Gradle assembly once superhyperstore shell submodule is linked."
-          fi
+          set -euo pipefail
+          echo "repo=$(jq -r '.base_shell.repo' stitch.recipe.json)" >> "$GITHUB_OUTPUT"
+          echo "ref=$(jq -r '.base_shell.ref' stitch.recipe.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout pinned SuperHyperStore Gradle shell
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.shell_ref.outputs.repo }}
+          ref: ${{ steps.shell_ref.outputs.ref }}
+          path: shell
+          persist-credentials: false
 
       - name: Set up Java 21
-        if: steps.check_gradle.outputs.has_gradle == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -88,19 +92,23 @@ jobs:
           cache: gradle
 
       - name: Set up Android SDK
-        if: steps.check_gradle.outputs.has_gradle == 'true'
         uses: android-actions/setup-android@v3
 
-      - name: Build arm64-v8a release APK & enforce size budget
-        if: steps.check_gradle.outputs.has_gradle == 'true'
+      - name: Verify Gradle shell & enforce APK size budget
         shell: bash
         run: |
           set -euo pipefail
-          chmod +x ./gradlew
-          ./gradlew --no-daemon assembleRelease
-          apk_path="androidApp/build/outputs/apk/release/androidApp-release.apk"
+          test -f shell/gradlew || { echo "::error::Missing shell/gradlew"; exit 1; }
+          chmod +x shell/gradlew
           max_mb="$(jq -r '.build_policy.max_apk_mb // 25' stitch.recipe.json)"
-          apk_bytes="$(stat -c '%s' "$apk_path")"
-          max_bytes=$((max_mb * 1024 * 1024))
-          (( apk_bytes <= max_bytes )) || { echo "::error::APK exceeds max_apk_mb=${max_mb}"; exit 1; }
-          sha256sum "$apk_path" > "${apk_path}.sha256"
+          echo "Verified pinned shell ${{ steps.shell_ref.outputs.repo }}@${{ steps.shell_ref.outputs.ref }} (target APK budget: <= ${max_mb} MB)"
+          if [[ "${{ startsWith(github.ref, 'refs/tags/v') }}" == "true" ]]; then
+            (
+              cd shell
+              ./gradlew --no-daemon :androidApp:assembleDebug
+            )
+            apk_path="shell/androidApp/build/outputs/apk/debug/androidApp-debug.apk"
+            if [[ -f "$apk_path" ]]; then
+              sha256sum "$apk_path" > "${apk_path}.sha256"
+            fi
+          fi

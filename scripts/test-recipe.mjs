@@ -55,3 +55,26 @@ test("blocks NOASSERTION licenses and hardcoded secrets", () => {
     /blocked/,
   );
 });
+
+test("rejects floating HEAD refs when require_pinned_shas is enabled", () => {
+  assert.throws(
+    () =>
+      validateRecipe({
+        schema_version: "1.0",
+        id: "in.superhyper.test",
+        name: "Test",
+        version: "0.1.0",
+        license: "Apache-2.0",
+        build_policy: {
+          max_apk_mb: 25,
+          allow_bundle_licenses: ["MIT"],
+          ipc_only_licenses: ["GPL-3.0"],
+          blocked_licenses: ["NOASSERTION"],
+          bundle_heavy_model_weights: false,
+          require_pinned_shas: true,
+        },
+        modules: [{ id: "floating", repo: "example/mod", ref: "HEAD", license: "MIT", mode: "bundle" }],
+      }),
+    /pinned 40-char commit SHA/,
+  );
+});

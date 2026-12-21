@@ -3,12 +3,13 @@
   "id": "in.superhyper.stitchos",
   "name": "StitchOS Pocket",
   "version": "0.1.0",
+  "pinned_at": "2026-12-21",
   "license": "Apache-2.0",
   "description": "Tiny native Android shell composing verified MIT/Apache-2.0 open-source modules with strict SPDX gating and zero runtime bloat.",
   "base_shell": {
     "repo": "superhypersource/superhyperstore",
     "upstream": "komi-store/komi-store",
-    "ref": "main",
+    "ref": "6b9d0965450a01901a743b205ad5dd0c2f31078d",
     "license": "Apache-2.0",
     "stack": "kotlin-multiplatform-compose"
   },
@@ -19,6 +20,7 @@
     "ipc_only_licenses": ["GPL-3.0", "AGPL-3.0", "LGPL-3.0"],
     "blocked_licenses": ["NOASSERTION", "UNLICENSED", "PROPRIETARY"],
     "bundle_heavy_model_weights": false,
+    "require_pinned_shas": true,
     "require_secret_scan": true,
     "emit_spdx_sbom": true
   },
@@ -26,7 +28,7 @@
     {
       "id": "mika-operator",
       "repo": "wangzan101/Mika",
-      "ref": "HEAD",
+      "ref": "fa9e538eb62e421ddf8c5afb06bfe6ad09978461",
       "license": "Apache-2.0",
       "layer": "intelligence",
       "mode": "bundle",
@@ -36,7 +38,7 @@
     {
       "id": "jev-chat-guard",
       "repo": "jev-chat/jev-chat-jarvis",
-      "ref": "HEAD",
+      "ref": "bd3fe42eebd04b58b2b1d4a7f5310fddfb0bb91b",
       "license": "MIT",
       "layer": "intelligence",
       "mode": "bundle",
@@ -46,7 +48,7 @@
     {
       "id": "transcribe-cpp",
       "repo": "handy-computer/transcribe.cpp",
-      "ref": "HEAD",
+      "ref": "fcdf11ce393741db1bf7a84c9d3b6d74c6684866",
       "license": "MIT",
       "layer": "intelligence",
       "mode": "bundle",
@@ -56,7 +58,7 @@
     {
       "id": "moss-tts-nano",
       "repo": "OpenMOSS/MOSS-TTS-Nano",
-      "ref": "HEAD",
+      "ref": "dc75ef90620157bc73cd2950614c79b4eba3ee01",
       "license": "Apache-2.0",
       "layer": "intelligence",
       "mode": "optional_pack",
@@ -66,7 +68,7 @@
     {
       "id": "noir-audit",
       "repo": "Verlintas/NOIR",
-      "ref": "HEAD",
+      "ref": "0651a5408fe23f4920b58927ef7e7bcc75ab68ca",
       "license": "MIT",
       "layer": "trust-firewall",
       "mode": "bundle",
@@ -76,7 +78,7 @@
     {
       "id": "llmfit-profiler",
       "repo": "AlexsJones/llmfit",
-      "ref": "HEAD",
+      "ref": "95640222ef03f04f6ad774f3c9f6f893e865871a",
       "license": "MIT",
       "layer": "trust-firewall",
       "mode": "bundle",
@@ -86,7 +88,7 @@
     {
       "id": "bla-defense",
       "repo": "qybaihe/bla",
-      "ref": "HEAD",
+      "ref": "ce661bc42a357bc66742379888615a3363d08624",
       "license": "MIT",
       "layer": "trust-firewall",
       "mode": "ci_only",
@@ -96,7 +98,7 @@
     {
       "id": "unslop-ui",
       "repo": "heydamir/unslop",
-      "ref": "HEAD",
+      "ref": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
       "license": "CC-BY-4.0",
       "layer": "trust-firewall",
       "mode": "ci_only",
@@ -106,7 +108,7 @@
     {
       "id": "p2wlan-mesh",
       "repo": "yhan-sun/p2wlan",
-      "ref": "HEAD",
+      "ref": "be30acb694d7942975b21ae35474c648a518405e",
       "license": "MIT",
       "layer": "mesh-storage",
       "mode": "bundle",
@@ -116,7 +118,7 @@
     {
       "id": "zvec-grep-search",
       "repo": "zvec-ai/zvec-grep",
-      "ref": "HEAD",
+      "ref": "835580fe9fa7c270f6de594f58232453a64e16a0",
       "license": "Apache-2.0",
       "layer": "mesh-storage",
       "mode": "bundle",
@@ -126,7 +128,7 @@
     {
       "id": "altersend-pipe",
       "repo": "denislupookov/altersend",
-      "ref": "HEAD",
+      "ref": "182719f99d8be85e860f5d23c799a6e8dcb39a19",
       "license": "Apache-2.0",
       "layer": "mesh-storage",
       "mode": "bundle",
@@ -136,7 +138,7 @@
     {
       "id": "pglite-db",
       "repo": "1nsharma-labs/pglite",
-      "ref": "HEAD",
+      "ref": "3d71d1f51baa0c3788b7d4aa1dd80c18179383ca",
       "license": "Apache-2.0",
       "layer": "mesh-storage",
       "mode": "optional_pack",
@@ -146,7 +148,7 @@
     {
       "id": "repostitch-core",
       "repo": "1nsharma-labs/repostitch",
-      "ref": "HEAD",
+      "ref": "00d718af6c6c74a0f882184cada1ccd7d638ce24",
       "license": "MIT",
       "layer": "bharat-plugins",
       "mode": "bundle",
@@ -156,7 +158,7 @@
     {
       "id": "upi-pg",
       "repo": "1nsharma-labs/upi-pg",
-      "ref": "HEAD",
+      "ref": "53b0038194cfcd4ffef49d9c07f926a83a01cf00",
       "license": "MIT",
       "layer": "bharat-plugins",
       "mode": "bundle",
@@ -166,7 +168,7 @@
     {
       "id": "upiqr",
       "repo": "1nsharma-labs/upiqr",
-      "ref": "HEAD",
+      "ref": "b3baa3971292f0f85761c90ec7c0d6197154e04c",
       "license": "MIT",
       "layer": "bharat-plugins",
       "mode": "bundle",
@@ -176,7 +178,7 @@
     {
       "id": "bharat-gst-billing",
       "repo": "1nsharma-labs/bharat-gst-billing",
-      "ref": "HEAD",
+      "ref": "53c47411220050cd3bbe7146707dff2cd567ce49",
       "license": "MIT",
       "layer": "bharat-plugins",
       "mode": "bundle",
@@ -186,7 +188,7 @@
     {
       "id": "secretarmor",
       "repo": "1nsharma-labs/secretarmor",
-      "ref": "HEAD",
+      "ref": "9a250190547435d553132da33b36608092215d69",
       "license": "MIT",
       "layer": "trust-firewall",
       "mode": "ci_only",
@@ -196,7 +198,7 @@
     {
       "id": "droidarmor",
       "repo": "1nsharma-labs/droidarmor",
-      "ref": "HEAD",
+      "ref": "b4a57393e4f44bbcc2c276a3f4463871fa7551a6",
       "license": "MIT",
       "layer": "intelligence",
       "mode": "bundle",
@@ -206,7 +208,7 @@
     {
       "id": "dsh-go-external",
       "repo": "ccch1mneyyy/dsh-Go",
-      "ref": "HEAD",
+      "ref": "9e3c1e2ef990824d5272cf49e04a2ae84faefa9b",
       "license": "AGPL-3.0",
       "layer": "external-ipc",
       "mode": "ipc_link",
@@ -216,7 +218,7 @@
     {
       "id": "misterdownloadmanager-external",
       "repo": "anefzaoui/misterdownloadmanager",
-      "ref": "HEAD",
+      "ref": "214b135685a00c22f737823b9acb885744ea0829",
       "license": "GPL-3.0",
       "layer": "external-ipc",
       "mode": "ipc_link",

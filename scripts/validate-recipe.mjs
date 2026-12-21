@@ -17,6 +17,7 @@ const SECRET_PATTERNS = [
 ];
 
 const VALID_MODES = new Set(["bundle", "optional_pack", "ci_only", "ipc_link"]);
+const COMMIT_SHA_RE = /^[a-f0-9]{40}$/;
 
 function assert(cond, msg) {
   if (!cond) {
@@ -35,7 +36,15 @@ export function validateRecipe(recipe) {
   const allowBundle = new Set(recipe.build_policy.allow_bundle_licenses);
   const ipcOnly = new Set(recipe.build_policy.ipc_only_licenses || []);
   const blocked = new Set(recipe.build_policy.blocked_licenses || []);
+  const requirePinnedShas = recipe.build_policy.require_pinned_shas === true;
   const seenIds = new Set();
+
+  if (requirePinnedShas && recipe.base_shell) {
+    assert(
+      COMMIT_SHA_RE.test(String(recipe.base_shell.ref || "")),
+      `base_shell (${recipe.base_shell.repo}): ref must be a pinned 40-char commit SHA`,
+    );
+  }
 
   const serialized = JSON.stringify(recipe);
   for (const pat of SECRET_PATTERNS) {
@@ -47,6 +56,12 @@ export function validateRecipe(recipe) {
     seenIds.add(mod.id);
     assert(VALID_MODES.has(mod.mode), `${mod.id}: invalid mode "${mod.mode}"`);
     assert(!blocked.has(mod.license), `${mod.id}: license "${mod.license}" is blocked`);
+    if (requirePinnedShas) {
+      assert(
+        COMMIT_SHA_RE.test(String(mod.ref || "")),
+        `${mod.id}: ref must be a pinned 40-char commit SHA`,
+      );
+    }
 
     if (mod.mode === "bundle") {
       assert(!ipcOnly.has(mod.license), `${mod.id}: copyleft license "${mod.license}" cannot use bundle mode (use ipc_link)`);
