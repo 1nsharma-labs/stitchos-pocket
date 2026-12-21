@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "id": "in.superhyper.stitchos",
+  "name": "StitchOS Pocket",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Tiny native Android shell composing verified MIT/Apache-2.0 open-source modules with strict SPDX gating and zero runtime bloat.",
+  "base_shell": {
+    "repo": "superhypersource/superhyperstore",
+    "upstream": "komi-store/komi-store",
+    "ref": "main",
+    "license": "Apache-2.0",
+    "stack": "kotlin-multiplatform-compose"
+  },
+  "build_policy": {
+    "target_abis": ["arm64-v8a"],
+    "max_apk_mb": 25,
+    "allow_bundle_licenses": ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC", "CC-BY-4.0"],
+    "ipc_only_licenses": ["GPL-3.0", "AGPL-3.0", "LGPL-3.0"],
+    "blocked_licenses": ["NOASSERTION", "UNLICENSED", "PROPRIETARY"],
+    "bundle_heavy_model_weights": false,
+    "require_secret_scan": true,
+    "emit_spdx_sbom": true
+  },
+  "modules": [
+    {
+      "id": "mika-operator",
+      "repo": "wangzan101/Mika",
+      "ref": "HEAD",
+      "license": "Apache-2.0",
+      "layer": "intelligence",
+      "mode": "bundle",
+      "build_kind": "gradle-kotlin",
+      "role": "On-device Android AI agent operating apps and web natively"
+    },
+    {
+      "id": "jev-chat-guard",
+      "repo": "jev-chat/jev-chat-jarvis",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "intelligence",
+      "mode": "bundle",
+      "build_kind": "gradle-kotlin",
+      "role": "On-device chat intent/risk evaluator and smart reply drafter"
+    },
+    {
+      "id": "transcribe-cpp",
+      "repo": "handy-computer/transcribe.cpp",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "intelligence",
+      "mode": "bundle",
+      "build_kind": "ndk-cpp-so",
+      "role": "Lightweight ggml speech-to-text engine (.so)"
+    },
+    {
+      "id": "moss-tts-nano",
+      "repo": "OpenMOSS/MOSS-TTS-Nano",
+      "ref": "HEAD",
+      "license": "Apache-2.0",
+      "layer": "intelligence",
+      "mode": "optional_pack",
+      "build_kind": "model-pack",
+      "role": "Downloaded post-install CPU multilingual TTS pack"
+    },
+    {
+      "id": "noir-audit",
+      "repo": "Verlintas/NOIR",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "trust-firewall",
+      "mode": "bundle",
+      "build_kind": "gradle-kotlin",
+      "role": "Android leak audit (permissions, tracking endpoints, data flows)"
+    },
+    {
+      "id": "llmfit-profiler",
+      "repo": "AlexsJones/llmfit",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "trust-firewall",
+      "mode": "bundle",
+      "build_kind": "cargo-ndk-so",
+      "role": "Hardware profiler matching device RAM/CPU to runnable SLM"
+    },
+    {
+      "id": "bla-defense",
+      "repo": "qybaihe/bla",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "trust-firewall",
+      "mode": "ci_only",
+      "build_kind": "node-cli",
+      "role": "Blue Defense MCP server and CLI securing JS/TS/Electron"
+    },
+    {
+      "id": "unslop-ui",
+      "repo": "heydamir/unslop",
+      "ref": "HEAD",
+      "license": "CC-BY-4.0",
+      "layer": "trust-firewall",
+      "mode": "ci_only",
+      "build_kind": "js-lint",
+      "role": "CI-time UI refinement pass turning generic AI UI into crisp interfaces"
+    },
+    {
+      "id": "p2wlan-mesh",
+      "repo": "yhan-sun/p2wlan",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "mesh-storage",
+      "mode": "bundle",
+      "build_kind": "cargo-ndk-so",
+      "role": "Cross-platform encrypted P2P VirtualLAN (NAT traversal, IPv6)"
+    },
+    {
+      "id": "zvec-grep-search",
+      "repo": "zvec-ai/zvec-grep",
+      "ref": "HEAD",
+      "license": "Apache-2.0",
+      "layer": "mesh-storage",
+      "mode": "bundle",
+      "build_kind": "cargo-ndk-so",
+      "role": "Local-first semantic + keyword search engine"
+    },
+    {
+      "id": "altersend-pipe",
+      "repo": "denislupookov/altersend",
+      "ref": "HEAD",
+      "license": "Apache-2.0",
+      "layer": "mesh-storage",
+      "mode": "bundle",
+      "build_kind": "web-asset-pack",
+      "role": "Direct device-to-device file transfer protocol (zero cloud)"
+    },
+    {
+      "id": "pglite-db",
+      "repo": "1nsharma-labs/pglite",
+      "ref": "HEAD",
+      "license": "Apache-2.0",
+      "layer": "mesh-storage",
+      "mode": "optional_pack",
+      "build_kind": "wasm-pack",
+      "role": "Embedded local Postgres/WASM database"
+    },
+    {
+      "id": "repostitch-core",
+      "repo": "1nsharma-labs/repostitch",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "bharat-plugins",
+      "mode": "bundle",
+      "build_kind": "web-asset-pack",
+      "role": "Manifest-driven multi-repo composition and preview engine"
+    },
+    {
+      "id": "upi-pg",
+      "repo": "1nsharma-labs/upi-pg",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "bharat-plugins",
+      "mode": "bundle",
+      "build_kind": "web-asset-pack",
+      "role": "0% commission NPCI UPI payment intent generator"
+    },
+    {
+      "id": "upiqr",
+      "repo": "1nsharma-labs/upiqr",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "bharat-plugins",
+      "mode": "bundle",
+      "build_kind": "web-asset-pack",
+      "role": "Zero-dependency UPI QR code renderer"
+    },
+    {
+      "id": "bharat-gst-billing",
+      "repo": "1nsharma-labs/bharat-gst-billing",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "bharat-plugins",
+      "mode": "bundle",
+      "build_kind": "web-asset-pack",
+      "role": "Offline-ready Indian GST invoice micro-module"
+    },
+    {
+      "id": "secretarmor",
+      "repo": "1nsharma-labs/secretarmor",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "trust-firewall",
+      "mode": "ci_only",
+      "build_kind": "node-cli",
+      "role": "Pre-release secret-leak scanner"
+    },
+    {
+      "id": "droidarmor",
+      "repo": "1nsharma-labs/droidarmor",
+      "ref": "HEAD",
+      "license": "MIT",
+      "layer": "intelligence",
+      "mode": "bundle",
+      "build_kind": "web-asset-pack",
+      "role": "Android automation and MCP-native device action layer"
+    },
+    {
+      "id": "dsh-go-external",
+      "repo": "ccch1mneyyy/dsh-Go",
+      "ref": "HEAD",
+      "license": "AGPL-3.0",
+      "layer": "external-ipc",
+      "mode": "ipc_link",
+      "build_kind": "external-store-link",
+      "role": "External AGPL-3.0 companion linked via Android Intent only"
+    },
+    {
+      "id": "misterdownloadmanager-external",
+      "repo": "anefzaoui/misterdownloadmanager",
+      "ref": "HEAD",
+      "license": "GPL-3.0",
+      "layer": "external-ipc",
+      "mode": "ipc_link",
+      "build_kind": "external-store-link",
+      "role": "External GPL-3.0 download manager linked via Intent only"
+    }
+  ]
+}

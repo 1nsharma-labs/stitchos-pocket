@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-21T00:00:00Z",
+  "source": "GitHub Live Pull — Dec 21, 2026",
+  "verified_permissive_count": 19,
+  "verified_permissive": [
+    { "repo": "storytold/craft-anything", "stack": "Rust", "license": "Apache-2.0", "stars": 54600, "created": "2026-10-31", "role": "Inspect/reverse-engineer software architectures into clean specs" },
+    { "repo": "AlexsJones/llmfit", "stack": "Rust", "license": "MIT", "stars": 41759, "created": "2026-02-15", "role": "Hardware profiler matching phone/PC RAM & CPU to best runnable SLM" },
+    { "repo": "heydamir/unslop", "stack": "JS", "license": "CC-BY-4.0", "stars": 32453, "created": "2026-10-29", "role": "Turns generic vibe-coded AI UI into clean designed interfaces" },
+    { "repo": "wangzan101/Mika", "stack": "Kotlin", "license": "Apache-2.0", "stars": 11905, "created": "2026-10-29", "role": "On-device Android AI agent operating apps & web natively" },
+    { "repo": "Edge0-AI/Edge0", "stack": "C++", "license": "Apache-2.0", "stars": 11419, "created": "2026-09-08", "role": "Device-native MoE / SSD-streamed foundation models for phones & laptops" },
+    { "repo": "qybaihe/bla", "stack": "TS", "license": "MIT", "stars": 9060, "created": "2026-10-25", "role": "Blue Defense MCP server & CLI securing JS/TS/Electron" },
+    { "repo": "jev-chat/jev-chat-jarvis", "stack": "Kotlin", "license": "MIT", "stars": 8715, "created": "2026-09-21", "role": "On-device chat intent/risk evaluator & smart reply drafter" },
+    { "repo": "OffGridPete/Fieldwatch", "stack": "Kotlin", "license": "MIT", "stars": 5288, "created": "2026-09-15", "role": "Receive-only Wi-Fi & BLE proximity observer for Android" },
+    { "repo": "FrigadeHQ/yogurt", "stack": "TS", "license": "MIT", "stars": 5156, "created": "2026-11-10", "role": "Private local AI meeting notes (no bot joining calls)" },
+    { "repo": "AhmadHassan-BTed/AhSilence", "stack": "Kotlin", "license": "Apache-2.0", "stars": 4889, "created": "2026-07-03", "role": "Low-latency Android DSP Active Noise Cancellation engine" },
+    { "repo": "OpenMOSS/MOSS-TTS-Nano", "stack": "Python", "license": "Apache-2.0", "stars": 4817, "created": "2026-04-10", "role": "100M multilingual real-time CPU voice synthesis (TTS)" },
+    { "repo": "zvec-ai/zvec-grep", "stack": "Rust", "license": "Apache-2.0", "stars": 4432, "created": "2026-07-10", "role": "Local-first semantic + keyword search for humans & agents" },
+    { "repo": "Mesh-LLM/mesh-llm", "stack": "Rust", "license": "Apache-2.0", "stars": 4397, "created": "2026-02-11", "role": "Distributed P2P LLM compute sharing across LAN/private peers" },
+    { "repo": "Verlintas/NOIR", "stack": "Kotlin", "license": "MIT", "stars": 3976, "created": "2026-10-31", "role": "Android leak audit (permissions, tracking endpoints, data flows)" },
+    { "repo": "off-grid-ai/OGAM", "stack": "TS", "license": "MIT", "stars": 3947, "created": "2026-01-29", "role": "Offline mobile AI toolkit (GGUF LLMs, vision, speech, images)" },
+    { "repo": "yhan-sun/p2wlan", "stack": "Rust", "license": "MIT", "stars": 3668, "created": "2026-07-16", "role": "Cross-platform P2P VirtualLAN (NAT traversal, IPv6, Android support)" },
+    { "repo": "AtomicBot-ai/atomic-agent", "stack": "TS", "license": "MIT", "stars": 3653, "created": "2026-04-21", "role": "Local-first autonomous agent over llama.cpp" },
+    { "repo": "denislupookov/altersend", "stack": "TS", "license": "Apache-2.0", "stars": 2838, "created": "2026-05-15", "role": "Direct device-to-device file transfer (zero cloud storage)" },
+    { "repo": "handy-computer/transcribe.cpp", "stack": "C++", "license": "MIT", "stars": 2332, "created": "2026-04-07", "role": "Lightweight ggml speech-to-text across 16+ model families" }
+  ],
+  "owned_reusable_modules": [
+    { "repo": "1nsharma-labs/repostitch", "visibility": "public", "license": "MIT", "role": "Manifest-driven repo composition & UI stitching" },
+    { "repo": "1nsharma-labs/Universal-Engineering-OS", "visibility": "public", "license": "Apache-2.0", "role": "Modular polyglot workspace conventions (UNIFORGE)" },
+    { "repo": "1nsharma-labs/droidarmor", "visibility": "public", "license": "MIT", "role": "Android automation & MCP-native device action layer" },
+    { "repo": "1nsharma-labs/omnimcp", "visibility": "public", "license": "MIT", "role": "Zero-bloat OpenAPI-to-MCP tool wrapper" },
+    { "repo": "1nsharma/mcp-forge", "visibility": "public", "license": "MIT", "role": "Mobile MCP hub" },
+    { "repo": "1nsharma-labs/promptarmor", "visibility": "public", "license": "MIT", "role": "Prompt-injection firewall" },
+    { "repo": "1nsharma-labs/tokenarmor", "visibility": "public", "license": "MIT", "role": "Token FinOps caps" },
+    { "repo": "1nsharma-labs/secretarmor", "visibility": "public", "license": "MIT", "role": "Secret-leak scanner" },
+    { "repo": "1nsharma-labs/upi-pg", "visibility": "public", "license": "MIT", "role": "Native 0%-commission NPCI UPI payment intent generator" },
+    { "repo": "1nsharma-labs/upiqr", "visibility": "public", "license": "MIT", "role": "Native UPI QR renderer" },
+    { "repo": "1nsharma-labs/pglite", "visibility": "public", "license": "Apache-2.0", "role": "Embedded local Postgres / WASM database" },
+    { "repo": "1nsharma/SLASH", "visibility": "public", "license": "MIT", "role": "Repo/URL -> unified intelligence graph" },
+    { "repo": "1nsharma-labs/bharat-gst-billing", "visibility": "public", "license": "MIT", "role": "Offline-ready Indian GST invoice micro-module" }
+  ],
+  "license_watchlist": [
+    { "repo": "ccch1mneyyy/dsh-Go", "license": "AGPL-3.0", "stars": 68221, "policy": "ipc_link_only", "reason": "Copyleft AGPL-3.0 — link via external Intent/Store install only" },
+    { "repo": "anefzaoui/misterdownloadmanager", "license": "GPL-3.0", "stars": 26252, "policy": "ipc_link_only", "reason": "Copyleft GPL-3.0 — do not statically bundle into Apache-2.0 APK" },
+    { "repo": "Droid-Deck/DroidDeck", "license": "GPL-3.0", "stars": 25421, "policy": "ipc_link_only", "reason": "Copyleft GPL-3.0 — external install only" },
+    { "repo": "LewisOrton/tailremote", "license": "AGPL-3.0", "stars": 12729, "policy": "ipc_link_only", "reason": "Copyleft AGPL-3.0 — external install only" },
+    { "repo": "Gathin23/cleanyourtv", "license": "NOASSERTION", "stars": 65769, "policy": "blocked_missing_spdx", "reason": "Missing SPDX license — wait before bundling" },
+    { "repo": "Ebony-Vinyl/dsh-our-free-model", "license": "NOASSERTION", "stars": 100475, "policy": "blocked_tos_risk", "reason": "Reuses third-party client login sessions; blocked under Anti-Slop/Security policy" },
+    { "repo": "aimod-cc/Agent2API", "license": "AGPL-3.0", "stars": 4000, "policy": "blocked_tos_risk", "reason": "AGPL-3.0 + third-party session proxy policy risk" }
+  ]
+}
